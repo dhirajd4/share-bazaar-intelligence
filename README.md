@@ -31,8 +31,8 @@ afterthoughts.
 |---|---|---|---|
 | — | 0 | Point-in-time clock, PIT-filtered data layer | ✅ |
 | M0 | 1 | One day, one headline, one structured call | ✅ |
-| M1 | 2 | One agent, one order book | next |
-| M2 | 3 | Real MCP servers enforcing the PIT cutoff | |
+| M1 | 2 | One agent, one order book, enforced order-rate cap | ✅ |
+| M2 | 3 | Real MCP servers enforcing the PIT cutoff | next |
 | M3 | 4 | RAG over filings, PIT-filtered retrieval | |
 | M4 | 5 | Six archetypes, journals, context budgeting | |
 | M5 | 6+7 | Tournament brackets + Integrity Judge | |
@@ -45,9 +45,11 @@ python3.13 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
 # Everything runs offline — no API key required
-.venv/bin/contagion m0 --day 2010-05-06 --offline
-.venv/bin/contagion lookahead-demo
-.venv/bin/python -m pytest -q
+.venv/bin/contagion m0 --day 2010-05-06 --offline   # one structured call
+.venv/bin/contagion m1 --offline --verbose          # replay the window
+.venv/bin/contagion lookahead-demo                  # the PIT invariant bites
+.venv/bin/contagion runaway-demo                    # the guardrails bite
+.venv/bin/python -m pytest -q                       # 70 tests
 ```
 
 For live model calls, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`:
@@ -98,11 +100,21 @@ src/contagion/
   llm/
     schemas.py        Structured output contracts
     client.py         The single Anthropic API seam
-  milestones/m0.py    M0: one day, one headline, one call
+  exchange/
+    orders.py         Order, Fill, Rejection
+    engine.py         Bar-fill execution (+ its stated simplifications)
+    ledger.py         Cash, position, realized/unrealized PnL
+    guardrails.py     Order-rate and position caps
+  agents/
+    base.py           Observation; Brain and Agent protocols
+    brains.py         RuleBrain (control arm) / LLMBrain (live)
+    momentum.py       Target-position translation
+    runaway.py        Deliberately broken agents, to test the caps
+  milestones/         m0.py, m1.py
   cli.py
 docs/phases/          One teaching doc per roadmap phase
 scripts/              Fixture regeneration
-tests/                31 tests, all offline
+tests/                70 tests, all offline
 ```
 
 ## Data sources

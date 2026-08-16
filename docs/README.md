@@ -25,8 +25,8 @@ purpose. Do them. Watching an invariant fire teaches more than reading about it.
 |---|---|---|
 | 0 — Project foundation | [phase-00-foundation.md](phases/phase-00-foundation.md) | ✅ built |
 | 1 — LLM fundamentals | [phase-01-llm-fundamentals.md](phases/phase-01-llm-fundamentals.md) | ✅ built (M0) |
-| 2 — Agents | — | next |
-| 3 — MCP | — | pending |
+| 2 — Agents | [phase-02-agents.md](phases/phase-02-agents.md) | ✅ built (M1) |
+| 3 — MCP | — | next |
 | 4 — RAG + embeddings | — | pending |
 | 5 — Memory + context engineering | — | pending |
 | 6 — Caching | — | pending |
