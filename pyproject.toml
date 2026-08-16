@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contagion"
+version = "0.1.0"
+description = "A multi-agent market-bottleneck arena that replays real historical stress events."
+requires-python = ">=3.13"
+
+# Pinned exactly. Floating versions are a supply-chain risk and make
+# eval results irreproducible across machines (Phase 7 depends on this).
+dependencies = [
+    "anthropic==0.122.0",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.15.0",
+    "yfinance==1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+]
+
+[project.scripts]
+contagion = "contagion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+contagion = ["data/fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

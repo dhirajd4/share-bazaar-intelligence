@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets. The pre-commit TruffleHog hook is the backstop, not the plan.
+.env
+
+# Local run artifacts
+runs/
+*.log

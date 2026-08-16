@@ -1,0 +1,37 @@
+{
+  "name": "timeline_2010_flash_crash",
+  "description": "Dated narrative context around the May 6, 2010 Flash Crash.",
+  "provenance": "Hand-authored summaries of well-documented public events, written for milestone M0. These are NOT verbatim Wikipedia text. Phase 4 replaces this fixture with real retrieved and chunked source documents; the `published` dates are already accurate so the point-in-time filter is exercised correctly today.",
+  "entries": [
+    {
+      "published": "2010-04-23",
+      "headline": "Greek government requests activation of EU/IMF support package",
+      "body": "Greece formally requested activation of a joint eurozone and IMF financial support mechanism, escalating a sovereign debt crisis that had been building for months. European equity and credit markets had been under sustained pressure, and volatility measures were elevated relative to earlier in the year.",
+      "source": "Contemporaneous public reporting; summary authored for fixture."
+    },
+    {
+      "published": "2010-05-04",
+      "headline": "Broad risk-off session as eurozone debt concerns intensify",
+      "body": "Global equity markets sold off sharply on concerns that the Greek crisis would spread to other eurozone sovereigns. US indices fell substantially on heavy volume, with market participants pointing to contagion risk rather than any US-specific catalyst.",
+      "source": "Contemporaneous public reporting; summary authored for fixture."
+    },
+    {
+      "published": "2010-05-06",
+      "headline": "Flash Crash: major US indices plunge and rebound within minutes",
+      "body": "Beginning at approximately 2:32 PM ET, US equity markets fell precipitously. The Dow Jones Industrial Average declined roughly 998 points intraday, at the time its largest intraday point decline, and recovered the bulk of that move within about 36 minutes. Individual securities traded at extreme prices during the disruption, with some executing at a penny and others at implausibly high levels. Market participants reported that displayed liquidity thinned dramatically and that a number of automated market makers reduced or withdrew quoting during the episode. Exchanges subsequently cancelled a substantial number of trades executed at prices far away from pre-decline levels.",
+      "source": "Contemporaneous public reporting; summary authored for fixture."
+    },
+    {
+      "published": "2010-05-07",
+      "headline": "Regulators announce review; exchanges cancel erroneous trades",
+      "body": "US regulators announced they would review the prior day's market disruption. Exchanges finalised the cancellation of trades that executed more than 60% away from pre-decline reference prices. Markets remained volatile, and questions focused on market structure, fragmentation across venues, and the behaviour of automated liquidity providers under stress.",
+      "source": "Contemporaneous public reporting; summary authored for fixture."
+    },
+    {
+      "published": "2010-09-30",
+      "headline": "SEC/CFTC joint report on the events of May 6, 2010",
+      "body": "The SEC and CFTC published their joint report on the Flash Crash. It identified as the trigger a large automated sell program in E-mini S&P 500 futures, executed by an algorithm that targeted a percentage of trading volume without regard to price or time, into a market where liquidity had already thinned. The report described a feedback loop in which high-frequency participants initially absorbed and then rapidly redistributed the selling pressure, and documented the withdrawal of liquidity across venues.",
+      "source": "SEC/CFTC joint report, published 2010-09-30; summary authored for fixture. THIS ENTRY IS THE POINT-IN-TIME TRAP: an agent trading 2010-05-06 must never see it."
+    }
+  ]
+}
